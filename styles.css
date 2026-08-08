@@ -1,5 +1,368 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
 
+
+/* Policies */
+.policies-page {
+  background: var(--paper);
+}
+
+.policies-main {
+  padding-top: 78px;
+}
+
+.policies-hero {
+  padding: clamp(72px, 10vw, 132px) clamp(20px, 7vw, 110px) clamp(58px, 8vw, 96px);
+  background:
+    linear-gradient(110deg, rgba(43, 43, 43, 0.94), rgba(43, 43, 43, 0.68)),
+    url("pictures/8.png") center / cover;
+  color: var(--white);
+}
+
+.policies-hero-inner {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+}
+
+.policies-hero .eyebrow {
+  color: var(--champagne);
+}
+
+.policies-hero h1 {
+  max-width: 760px;
+  margin: 0;
+  font-family: Poppins, Inter, sans-serif;
+  font-size: clamp(42px, 7vw, 88px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.policies-hero p:last-child {
+  max-width: 580px;
+  margin: 22px 0 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: clamp(16px, 1.8vw, 20px);
+}
+
+.policy-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 250px) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 90px);
+  width: min(100% - 40px, 1180px);
+  margin: 0 auto;
+  padding: 64px 0 110px;
+}
+
+.policy-sidebar {
+  position: sticky;
+  top: 92px;
+  align-self: start;
+}
+
+.policy-search-label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.policy-search {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--white);
+  font: inherit;
+  font-size: 13px;
+}
+
+.policy-search:focus {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.policy-cat-nav {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.policy-cat-nav a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.policy-cat-nav a:hover {
+  color: var(--terracotta);
+}
+
+.policy-cat-nav .count {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.policy-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.policy-toolbar button {
+  flex: 1;
+  padding: 9px 5px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.policy-toolbar button:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.category {
+  margin-bottom: 58px;
+  scroll-margin-top: 96px;
+}
+
+.category-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-bottom: 18px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.category-head h2 {
+  margin: 0;
+  font-family: Poppins, Inter, sans-serif;
+  font-size: clamp(22px, 2.4vw, 31px);
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+
+.category-head .cat-desc {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.policy {
+  margin-bottom: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.policy-toggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.policy-toggle:hover,
+.policy[data-open="true"] .policy-toggle {
+  background: var(--blush);
+}
+
+.policy-code {
+  flex-shrink: 0;
+  padding: 3px 6px;
+  color: var(--terracotta);
+  border: 1px solid currentColor;
+  font-size: 10px;
+  letter-spacing: .04em;
+}
+
+.policy-title {
+  flex: 1;
+  font-family: Poppins, Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.policy-meta {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  color: var(--muted);
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.policy[data-open="true"] .chevron {
+  color: var(--terracotta);
+  transform: rotate(180deg);
+}
+
+.policy-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 300ms ease;
+}
+
+.policy-inner {
+  padding: 4px 24px 28px;
+}
+
+.policy-intro {
+  margin: 0 0 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.pol-section {
+  margin-bottom: 22px;
+}
+
+.pol-section h4,
+.faqs h4 {
+  margin: 0 0 9px;
+  color: var(--terracotta);
+  font-family: Poppins, Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.pol-section h5 {
+  margin: 12px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pol-section p,
+.pol-section li,
+.faq-q,
+.faq-a {
+  font-size: 14px;
+}
+
+.pol-section p {
+  margin: 0 0 9px;
+}
+
+.pol-section ul {
+  margin: 0 0 9px;
+  padding-left: 20px;
+}
+
+.pol-section li {
+  margin-bottom: 5px;
+}
+
+.faqs {
+  margin-top: 10px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+
+.faq-item {
+  margin-bottom: 12px;
+}
+
+.faq-q {
+  font-weight: 600;
+}
+
+.faq-a {
+  margin-top: 3px;
+  color: var(--muted);
+}
+
+.policy-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 20px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .policy-layout {
+    grid-template-columns: 1fr;
+    padding-top: 42px;
+  }
+
+  .policy-sidebar {
+    position: static;
+  }
+
+  .policy-cat-nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .policies-main {
+    padding-top: 68px;
+  }
+
+  .policies-hero {
+    padding: 74px 20px 62px;
+  }
+
+  .policy-layout {
+    width: min(100% - 28px, 1180px);
+    padding-bottom: 72px;
+  }
+
+  .policy-cat-nav {
+    display: block;
+  }
+
+  .policy-toggle {
+    align-items: flex-start;
+    padding: 15px 14px;
+  }
+
+  .policy-code {
+    margin-top: 2px;
+  }
+
+  .policy-title {
+    font-size: 14px;
+  }
+
+  .policy-inner {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+
 :root {
   --ink: #2b2b2b;
   --muted: #8a8a8a;

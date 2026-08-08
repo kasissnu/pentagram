@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#c1405d" />
+    <meta name="description" content="Pentagram Expert policies, project terms, customer care, warranty and privacy information." />
+    <title>Policies | Pentagram Expert</title>
+    <link rel="canonical" href="https://kasissnu.github.io/pentagram/policies.html" />
+    <link rel="icon" href="pictures/Pentagram Logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="pictures/pentagram logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="inner-page policies-page">
+    <header class="site-header" data-header>
+      <a class="brand" href="index.html" aria-label="Pentagram Expert home">
+        <img class="brand-logo brand-logo-dark" src="pictures/pentagram-navbar-logo.png" alt="Pentagram Expert logo" />
+        <img class="brand-logo brand-logo-light" src="pictures/navbar light.png" alt="Pentagram Expert logo" />
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle>
+        <span></span><span></span>
+      </button>
+      <nav class="site-nav" data-nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="policies.html" aria-current="page">Policies</a>
+      </nav>
+    </header>
+
+    <main class="policies-main">
+      <section class="policies-hero">
+        <div class="policies-hero-inner">
+          <p class="eyebrow">Pentagram Expert</p>
+          <h1>Policies</h1>
+          <p>Clear guidance for every stage of working with our studio — from the first consultation to warranty support.</p>
+        </div>
+      </section>
+
+      <div class="policy-layout">
+        <aside class="policy-sidebar">
+          <label class="policy-search-label" for="searchBox">Find a policy</label>
+          <input class="policy-search" id="searchBox" type="search" placeholder="Search policies…" oninput="filterPolicies(this.value)" />
+          <nav class="policy-cat-nav" id="catNav" aria-label="Policy categories"></nav>
+          <div class="policy-toolbar">
+            <button type="button" onclick="toggleAll(true)">Expand all</button>
+            <button type="button" onclick="toggleAll(false)">Collapse all</button>
+          </div>
+        </aside>
+        <div class="policy-content" id="main"></div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-columns">
+          <section>
+            <div class="footer-brand-stack">
+              <img class="footer-logo" src="pictures/pentagram logo.png" alt="Pentagram Expert logo" />
+              <h3>Pentagram Expert</h3>
+            </div>
+            <p>Interior design studio for refined homes across Gurgaon and Delhi NCR.</p>
+          </section>
+          <section>
+            <h3>Services</h3>
+            <a href="projects.html">Interior Design</a>
+            <a href="projects.html">Turnkey Execution</a>
+            <a href="projects.html">Furniture Planning</a>
+            <a href="projects.html">Styling</a>
+          </section>
+          <section class="footer-contact-panel">
+            <h3>Contact</h3>
+            <p>Ground Floor, Opp DLF Alameda,<br />Sector 73 Gurugram Haryana 122101</p>
+            <a href="tel:+919217983737">+91 92179 83737</a>
+            <a href="mailto:care@pentagram.expert">care@pentagram.expert</a>
+          </section>
+          <section>
+            <h3>Explore</h3>
+            <a href="about.html">About Us</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact Us</a>
+          </section>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Pentagram Expert</span>
+        <a href="policies.html">Policies</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+/* =========================================================================
+   CONTENT DATA
+   One object per policy. This is the only part a content editor needs to
+   touch — headings, bullet lists and FAQs are all plain data, no markup
+   required beyond simple arrays. The renderer below turns this into the
+   accordion UI.
+   ========================================================================= */
+
+const CATEGORIES = [
+  {
+    id: "getting-started",
+    label: "Before You Book",
+    desc: "How Pentagram works, and what to expect before you sign anything.",
+    policies: ["PTC-WEL-001","PTC-GST-001","PTC-TOU-001"]
+  },
+  {
+    id: "design",
+    label: "Designing With Us",
+    desc: "How the design process runs, and how revisions are handled.",
+    policies: ["PTC-DES-001","PTC-DES-002"]
+  },
+  {
+    id: "commercial",
+    label: "Commercial & Payments",
+    desc: "Quotations, BOQs, payment milestones, refunds and cancellation.",
+    policies: ["PTC-COM-001","PTC-COM-002","PTC-COM-003"]
+  },
+  {
+    id: "execution",
+    label: "Execution & Site",
+    desc: "Site readiness, day-to-day execution, and how change requests are managed.",
+    policies: ["PTC-EXE-001","PTC-EXE-002","PTC-EXE-003"]
+  },
+  {
+    id: "materials-quality",
+    label: "Materials & Quality",
+    desc: "How materials are selected, and how we inspect our own work.",
+    policies: ["PTC-MAT-001","PTC-QA-001"]
+  },
+  {
+    id: "risk-timeline",
+    label: "Risk & Timelines",
+    desc: "Hidden site conditions, project scheduling, and events beyond anyone's control.",
+    policies: ["PTC-RISK-001","PTC-PM-001","PTC-LEG-001"]
+  },
+  {
+    id: "warranty-handover",
+    label: "Warranty & Handover",
+    desc: "What's covered after installation, and how handover works.",
+    policies: ["PTC-WAR-001","PTC-WAR-002"]
+  },
+  {
+    id: "customer-care",
+    label: "Customer Care",
+    desc: "How to reach us after handover, and what to expect.",
+    policies: ["PTC-CARE-001"]
+  },
+  {
+    id: "legal-governance",
+    label: "Legal & Governance",
+    desc: "Conduct, intellectual property, our vendors, safety and your data.",
+    policies: ["PTC-CUST-001","PTC-LEG-002","PTC-VEN-001","PTC-HSE-001","PTC-PRIV-001"]
+  }
+];
+
+const POLICIES = {
+
+"PTC-WEL-001": {
+  title: "Welcome to Pentagram",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "Designing a home is a collaborative journey built on planning, communication and disciplined execution. This is why every policy on this page exists — so nothing about how we work is a surprise.",
+  sections: [
+    { h: "Our Philosophy", blocks: [
+      { type:'ul', items:[
+        "Transparency — complete visibility into pricing, timelines, materials and responsibilities.",
+        "Professionalism — documented systems and clearly defined processes on every project.",
+        "Design Excellence — a design should improve how you live, not just how the space looks.",
+        "Accountability — we take responsibility for our commitments and communicate proactively when things change.",
+        "Long-Term Relationships — our objective isn't just finishing a project, it's the relationship after."
+      ]}
+    ]},
+    { h: "Our Promise", blocks: [
+      { type:'ul', items:[
+        "Transparent quotations","Clear project milestones","Professional design consultation",
+        "Structured communication","Defined approval processes","Quality-driven execution",
+        "Ethical business practices","Fair commercial policies","Dedicated post-handover support"
+      ]}
+    ]},
+    { h: "Our Values", blocks: [
+      { type:'ul', items:[
+        "Integrity — we communicate honestly, even when it's difficult.",
+        "Quality — we never compromise on workmanship or design standards.",
+        "Respect — for every customer, employee, vendor and partner.",
+        "Innovation — better materials, technology and workflows over time.",
+        "Continuous Improvement — every project teaches us something."
+      ]}
+    ]},
+    { h: "The Project Lifecycle", blocks: [
+      { type:'p', text:"Every project moves through the same structured stages:" },
+      { type:'ul', items:[
+        "Initial Consultation","Requirement Discovery","Budget Planning","Site Survey","Space Planning",
+        "Design Development","Material Selection","Commercial Proposal","Design Approval","Working Drawings",
+        "Project Planning","Procurement","Site Execution","Quality Inspections","Snag Rectification",
+        "Project Handover","Warranty Support"
+      ]}
+    ]}
+  ],
+  faqs: []
+},
+
+"PTC-GST-001": {
+  title: "Getting Started",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "How your project begins — from the first enquiry to Design Kick-Off — and what we need from you along the way.",
+  sections: [
+    { h: "The Journey", blocks: [
+      { type:'ul', items:[
+        "Initial Enquiry → Free Consultation → Requirement Discussion → Budget Assessment",
+        "Site Visit → Site Measurement → Proposal & BOQ",
+        "Project Booking → Design Kick-Off"
+      ]}
+    ]},
+    { h: "How It Unfolds", blocks: [
+      { type:'h5', text:"1. Initial Consultation" },
+      { type:'p', text:"We cover property location, residence type, possession status, area, family size, budget expectations, timeline and design style — online, at our Experience Centre, or on-site." },
+      { type:'h5', text:"2. Understanding Your Requirements" },
+      { type:'p', text:"Storage needs, lifestyle, work-from-home, children, accessibility, future plans and sustainability preferences all shape the brief." },
+      { type:'h5', text:"3. Budget Planning" },
+      { type:'p', text:"An indicative budget helps us recommend the right materials and finishes from the start, minimising redesign later." },
+      { type:'h5', text:"4. Site Visit" },
+      { type:'p', text:"We verify dimensions, structural conditions, plumbing and electrical locations, access constraints, builder provisions and society restrictions." },
+      { type:'h5', text:"5. Site Measurement" },
+      { type:'p', text:"Wall dimensions, ceiling heights, beams, columns, openings and utility points are all measured directly. Measurements taken before possession may need revalidation once you have site access." },
+      { type:'h5', text:"6. Preliminary Proposal" },
+      { type:'p', text:"Scope, estimated BOQ, materials, budget and timeline — prepared from the information available at that stage. Unless stated otherwise, this is an estimate, not a final figure." },
+      { type:'h5', text:"7. Project Booking" },
+      { type:'p', text:"A project is booked once you accept the proposal, pay the booking amount, submit the required information, and accept Pentagram's applicable policies." }
+    ]},
+    { h: "What We Need From You", blocks: [
+      { type:'ul', items:[
+        "Government-issued photo ID","Property address","Builder floor plans (if available)",
+        "Possession letter (where applicable)","Electrical / plumbing / structural drawings (if available)",
+        "Society guidelines","Parking and loading restrictions","Preferred communication details"
+      ]}
+    ]},
+    { h: "What Happens After Booking", blocks: [
+      { type:'ul', items:[
+        "A Design Consultant is assigned","The Design Kick-Off Meeting is scheduled","A project timeline is prepared",
+        "Concept planning and space planning begin","Material discussions start","A project communication channel is set up"
+      ]}
+    ]}
+  ],
+  faqs: [
+    { q:"Is the first consultation free?", a:"Complimentary consultations may be offered for selected project categories; scope will be confirmed at the time of booking." },
+    { q:"Is the first quotation final?", a:"No. It's based on the information available at that stage and may change after detailed design, site verification, or scope changes." },
+    { q:"Can design begin before possession?", a:"Concept planning can start from builder drawings. Final working drawings usually need physical site verification after possession." },
+    { q:"Can I proceed with design only?", a:"Yes — Design Consultancy is available independently of execution, on its own commercial terms." }
+  ]
+},
+
+"PTC-TOU-001": {
+  title: "Terms of Use",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "Governs your use of our website, digital platforms, customer portal and online communications with Pentagram — a brand of Verdoire Interiors and Furnishings Private Limited.",
+  sections: [
+    { h: "Acceptance & Eligibility", blocks: [
+      { type:'p', text:"By using our website or services, you agree to comply with these Terms, provide accurate information, use the site lawfully, and respect our intellectual property. You confirm you're at least 18, legally able to contract, and either the property owner or authorised by them to approve designs, quotations and payments." }
+    ]},
+    { h: "Key Definitions", blocks: [
+      { type:'ul', items:[
+        "Agreement — any executed contract, quotation, work order or written acceptance.",
+        "BOQ — the preliminary or final schedule of quantities, materials and estimated costs.",
+        "Booking Amount — the initial amount payable to start the project.",
+        "Design Services — concept planning, layouts, 3D views, material selection, working drawings.",
+        "Execution Services — procurement, manufacturing, site work, installation, coordination.",
+        "Variation Order — any modification to approved scope, design, quantities, finishes, timeline or value after approval."
+      ]}
+    ]},
+    { h: "Website Use", blocks: [
+      { type:'p', text:"Website content is informational and doesn't constitute a contractual offer unless specifically agreed in writing. Prices, visuals and specifications shown online may not represent final project costs — get written confirmation before relying on them commercially." },
+      { type:'p', text:"You may not attempt unauthorised access, upload malicious code, scrape content, misrepresent your identity, or interfere with site functionality." }
+    ]},
+    { h: "Intellectual Property & Liability", blocks: [
+      { type:'p', text:"Logos, drawings, BOQs, CAD files, renderings and all other website content belong to or are licensed to Pentagram and may not be reproduced without written consent. Pentagram isn't liable for temporary unavailability, transmission delays, or third-party platform failures — this limitation applies to website usage only and doesn't alter any contractual obligations agreed with you separately." }
+    ]},
+    { h: "Governing Law", blocks: [
+      { type:'p', text:"These Terms are governed by the laws of India. Courts in Gurugram, Haryana have exclusive jurisdiction over disputes relating to the website or these Terms, subject to any dispute resolution procedure separately agreed." }
+    ]}
+  ],
+  faqs: []
+},
+
+"PTC-DES-001": {
+  title: "Designing with Pentagram",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "We don't begin with furniture — we begin with how you live. This policy covers the design journey from kick-off to design freeze.",
+  sections: [
+    { h: "The Design Journey", blocks: [
+      { type:'p', text:"Project Booking → Design Kick-Off → Requirement Discovery → Measured Site Verification → Space Planning → Concept Design → Material Selection → 3D Visualisation → Design Review → Working Drawings → Design Freeze → Execution Planning." },
+      { type:'p', text:"Each stage begins only after the one before it is approved." }
+    ]},
+    { h: "Kick-Off & Discovery", blocks: [
+      { type:'p', text:"The Design Kick-Off Meeting covers your objectives, lifestyle, budget alignment, inspiration, colours, storage needs and timeline — this forms the design brief. Requirement Discovery goes deeper: daily routine, cooking habits, work-from-home needs, children, accessibility, guests and future flexibility." }
+    ]},
+    { h: "Space Planning to 3D Visualisation", blocks: [
+      { type:'p', text:"Space Planning considers furniture placement, circulation, door swings, clearances and lighting — multiple layouts may be explored. Concept Design sets the design language, palette and material direction. 3D visualisations then illustrate the concept — they're indicative, and lighting, camera angle, monitor settings and material batches can cause minor differences from the finished space." }
+    ]},
+    { h: "Working Drawings & Design Freeze", blocks: [
+      { type:'p', text:"Working drawings cover furniture layouts, ceiling, flooring, electrical, plumbing, tile and joinery details as required. You're responsible for reviewing all drawings and materials carefully before approving — written approval only." },
+      { type:'p', text:"A design is frozen once layouts, materials, finishes, working drawings and commercial terms are all approved. After Design Freeze, changes go through the Variation Order Policy and may involve extra cost, revised drawings, or a longer timeline." }
+    ]},
+    { h: "Design-Only Engagements & Ownership", blocks: [
+      { type:'p', text:"If you engage us solely for design, our scope ends at delivery of the agreed design deliverables — execution, procurement and manufacturing are separate unless agreed in writing. All concepts, drawings and specifications remain Pentagram's intellectual property; you receive a licence to use the approved design for your project." }
+    ]}
+  ],
+  faqs: [
+    { q:"Can I hire Pentagram only for design?", a:"Yes — Design Consultancy is available independently of execution, on agreed scope and terms." },
+    { q:"Will I receive working drawings?", a:"Yes, where they're included in your agreed design package." },
+    { q:"Can I request changes after approving the design?", a:"Yes, but changes after approval or Design Freeze may affect cost, timeline and deliverables, and are usually treated as variations." },
+    { q:"Do 3D visuals exactly match the final site?", a:"They communicate design intent. Lighting, material availability and natural variation can cause minor differences on site." }
+  ]
+},
+
+"PTC-DES-002": {
+  title: "Design Revision & Approval Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "How revisions are counted, approved, and what happens once a design is frozen.",
+  sections: [
+    { h: "Design Stages & Approvals", blocks: [
+      { type:'p', text:"Every stage — Space Planning, Concept Design, Material Selection, 3D Visualisation, Working Drawings — needs your approval before moving forward. Design Freeze is the final approval." }
+    ]},
+    { h: "Complimentary Revisions Included", blocks: [
+      { type:'ul', items:[
+        "Space Planning — up to 3 revisions",
+        "Concept Design — up to 2 revisions",
+        "Material Selection — up to 2 revisions",
+        "3D Visualisation — up to 2 revisions",
+        "Working Drawings — up to 1 revision"
+      ]},
+      { type:'p', text:"Additional revisions beyond this may attract professional charges, at Pentagram's discretion." }
+    ]},
+    { h: "What Counts as a Revision", blocks: [
+      { type:'p', text:"Changing layouts, relocating wardrobes, kitchen redesigns, ceiling changes, laminate/colour changes, lighting changes, appliance relocation. Drafting corrections that are Pentagram's own error are not counted against you." },
+      { type:'p', text:"Complete redesigns, major scope increases, structural changes, new rooms and restarting the design process are treated as major revisions and may need a revised commercial proposal." }
+    ]},
+    { h: "Approval Process & Design Freeze", blocks: [
+      { type:'p', text:"Approvals happen through the Customer Portal, registered email, or signed documents — verbal approvals and informal chats don't count. Please review and respond within 5 business days of receiving drawings, or timelines and procurement may be pushed back." },
+      { type:'p', text:"After Design Freeze, manufacturing and procurement can begin. Changes requested after this point are normally processed as Variation Orders and may involve extra fees, revised BOQs, or timeline extensions." }
+    ]},
+    { h: "Hidden Site Conditions", blocks: [
+      { type:'p', text:"Revisions made necessary by hidden plumbing, structural beams, builder deviations or similar are treated as project-related changes, not design deficiencies, and follow the Variation Order process." }
+    ]}
+  ],
+  faqs: [
+    { q:"Can I change my kitchen layout after approving the design?", a:"Yes, but it may affect cost, manufacturing schedules and completion time." },
+    { q:"Can I ask for unlimited revisions?", a:"Complimentary revisions are limited as above to keep projects moving; additional ones may be chargeable." },
+    { q:"Why is Design Freeze necessary?", a:"It lets procurement, manufacturing and execution begin with confidence, protecting both sides from avoidable delays and cost overruns." },
+    { q:"What if Pentagram makes a drafting mistake?", a:"Corrections from our own drafting or documentation errors are made at no extra charge." }
+  ]
+},
+
+"PTC-COM-001": {
+  title: "Quotation & BOQ Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "How we prepare quotations and Bills of Quantities, and why the number you start with isn't always the number you end on.",
+  sections: [
+    { h: "Quotations & BOQs", blocks: [
+      { type:'p', text:"A quotation is our commercial proposal based on your requirements, available drawings, preliminary measurements and the scope discussed. A BOQ details the proposed work — descriptions, specifications, quantities, rates and exclusions. Both are indicative unless stated otherwise, and are refined as the project develops through detailed measurement, design and material selection." }
+    ]},
+    { h: "What's Usually Excluded", blocks: [
+      { type:'ul', items:[
+        "Government fees, society deposits, approval charges","Utility connection charges",
+        "Loose furniture, appliances, decorative accessories","Civil repairs unrelated to the agreed scope",
+        "Structural modifications","Builder rectification works","Third-party consultant fees"
+      ]}
+    ]},
+    { h: "Why Values Can Change", blocks: [
+      { type:'ul', items:[
+        "Scope changes or design revisions you request","Quantity changes after actual measurement",
+        "Material upgrades","Vendor price revisions or statutory tax changes",
+        "Hidden site conditions discovered during work","Extended project suspension"
+      ]},
+      { type:'p', text:"Any of these are communicated before implementation wherever reasonably possible, and are processed as Variation Orders." }
+    ]},
+    { h: "Customer-Supplied Materials & Rate Validity", blocks: [
+      { type:'p', text:"If you supply materials directly, we're not responsible for their manufacturing defects, quality or warranty — and late delivery may affect your timeline. Quotations remain valid only for the period stated in the proposal; after that, prices and specifications may be revised." }
+    ]}
+  ],
+  faqs: [
+    { q:"Why did the final amount differ from the initial quotation?", a:"Initial quotations use the information available at that time. Actual measurement, design development and site conditions can change the final value." },
+    { q:"Is the BOQ the final bill?", a:"Not necessarily — it's a commercial estimate. Final billing depends on the pricing model and actual scope executed." },
+    { q:"Can I add or remove work after booking?", a:"Yes, through the Variation Order process — it may affect cost, timeline and procurement." },
+    { q:"What happens if material prices increase significantly?", a:"We'll communicate the impact and discuss options with you before proceeding." }
+  ]
+},
+
+"PTC-COM-002": {
+  title: "Payment Policy — Project Investment Schedule",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "Pentagram follows a trade-specific milestone payment structure, because different categories of work carry different procurement, manufacturing and execution risk. Your exact schedule is confirmed in your Proposal, BOQ or Work Order.",
+  sections: [
+    { h: "Civil & Renovation Works", blocks: [
+      { type:'ul', items:[
+        "25% — on Work Order / site mobilisation",
+        "25% — at 25–30% physical progress",
+        "25% — at 60–70% physical progress",
+        "25% — on practical completion / handover"
+      ]},
+      { type:'p', text:"Progress is jointly reviewed before each milestone invoice; approved Variation Orders are billed separately." }
+    ]},
+    { h: "Modular Furniture", blocks: [
+      { type:'ul', items:[
+        "10% — on booking & design confirmation",
+        "50% — before manufacturing / order confirmation",
+        "40% — before dispatch from factory"
+      ]},
+      { type:'p', text:"Manufacturing starts only after the advance and Design Freeze approval. Dispatch may be deferred where payment is outstanding." }
+    ]},
+    { h: "Loose Furniture & Soft Furnishings", blocks: [
+      { type:'p', text:"Both follow a 50% at order confirmation / 50% before dispatch or installation structure. For loose furniture, the balance is cleared after final QC and before delivery is scheduled." }
+    ]},
+    { h: "Appliances & Third-Party Products", blocks: [
+      { type:'p', text:"100% payable at the time of procurement approval — these are purchased specifically against your sign-off, and warranty is governed by the manufacturer." }
+    ]},
+    { h: "Additional Works & Delayed Payment", blocks: [
+      { type:'p', text:"Approved Variation Orders are invoiced separately, and may need advance payment before work starts. Where a milestone payment is overdue, we may — after notifying you — pause design, procurement, manufacturing, dispatch or site execution, and revise the schedule accordingly." }
+    ]}
+  ],
+  faqs: []
+},
+
+"PTC-COM-003": {
+  title: "Refund, Cancellation & Exit Settlement Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "How a project is closed out — and what's refundable — if it's cancelled or discontinued before completion.",
+  sections: [
+    { h: "If You Cancel", blocks: [
+      { type:'p', text:"Send written notice. We'll review the project status, assess completed services, procurement and manufacturing commitments, calculate tax implications, and prepare a Final Settlement Statement. Any refund is determined after these adjustments." }
+    ]},
+    { h: "If Pentagram Discontinues a Project", blocks: [
+      { type:'p', text:"This can happen for reasons including repeated non-payment, unsafe conditions, abusive behaviour, illegal instructions, material breach of agreement, or persistent non-cooperation. We'll give written notice where reasonably practicable, and settle commercially under this policy." }
+    ]},
+    { h: "What's Considered in Settlement", blocks: [
+      { type:'ul', items:[
+        "Design Consultancy — charged for stages already completed and delivered; execution isn't a pre-condition for these fees.",
+        "Procurement — confirmed vendor orders, purchased materials and reserved manufacturing capacity may not be reversible.",
+        "Manufactured products — custom-made items are generally non-returnable once production starts.",
+        "Civil works — settled based on work actually executed, plus approved variations and taxes."
+      ]}
+    ]},
+    { h: "Refund Process", blocks: [
+      { type:'p', text:"Where a refund is due, we aim to process it within 30 business days of completing reconciliation and receiving all required documentation — via bank transfer, RTGS, NEFT, UPI or cheque, to the original contracting customer." }
+    ]}
+  ],
+  faqs: [
+    { q:"Will I get a refund if I cancel?", a:"It depends on the stage reached, services completed, procurement commitments, tax implications and the agreement terms." },
+    { q:"Are Design Consultancy charges refundable?", a:"Charges for completed design stages are generally treated as earned once those stages are delivered." },
+    { q:"What if Pentagram has already bought materials?", a:"Those costs and any third-party commitments are adjusted into the Final Settlement Statement." },
+    { q:"Will I get copies of completed drawings?", a:"Yes, where included in the agreed scope and after outstanding dues are settled." }
+  ]
+},
+
+"PTC-EXE-001": {
+  title: "Site Readiness Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "Most execution delays happen because a site wasn't actually ready. This policy sets out what needs to be true before we mobilise.",
+  sections: [
+    { h: "Possession & Access", blocks: [
+      { type:'p', text:"Legal possession, cleared builder dues, and unrestricted access during approved hours are needed before execution starts — we generally can't mobilise on builder drawings alone without physical access. You'll need to arrange entry permissions, gate passes, lift access and parking for loading/unloading." }
+    ]},
+    { h: "Society & Builder Approvals", blocks: [
+      { type:'p', text:"Unless agreed otherwise, obtaining approvals from your RWA, AOA, builder or local authority — interior work permission, contractor registration, worker entry, material movement, working hours, and any security deposits — is your responsibility." },
+      { type:'h5', text:"Society Charges, Deposits & Maintenance Fees" },
+      { type:'p', text:"Refundable and non-refundable deposits, permission charges, lift/vehicle/material-handling charges and any penalties levied by your society, builder or facility management are borne by you, not Pentagram. If we pay any such amount on your behalf to keep the project moving, it's a recoverable expense, reimbursable on demand. Delay in obtaining these approvals may delay mobilisation and won't be treated as a default on our part." },
+      { type:'h5', text:"Society Rules Prevail" },
+      { type:'p', text:"We comply with whatever working-hour, labour-strength, noise, material-movement, lift-usage, parking, waste-disposal and safety rules your society or builder prescribes. Any delay or cost this causes doesn't count as a default by Pentagram." }
+    ]},
+    { h: "Utilities, Condition & Cleanliness", blocks: [
+      { type:'p', text:"Electricity, water and functional toilets for the workforce need to be available, or work may be postponed or arranged at extra cost with your approval. Please disclose known issues — seepage, dampness, termite treatment, prior structural work — undisclosed conditions found later may change scope, cost or timeline. The site should be reasonably cleared; we don't relocate personal belongings or valuables unless that's specifically in scope." }
+    ]},
+    { h: "Measurements & Storage", blocks: [
+      { type:'p', text:"We re-verify measurements before production or installation — differences from earlier figures may mean revised drawings, BOQs or timelines. If site storage is available, please provide a secure area for materials; if not, we may use alternate arrangements that can affect delivery scheduling." }
+    ]}
+  ],
+  faqs: [
+    { q:"Can Pentagram start work before possession?", a:"Generally no — physical access is needed for verification, mobilisation and execution unless otherwise agreed in writing." },
+    { q:"Who's responsible for society permissions?", a:"Unless specifically agreed otherwise, obtaining permissions from the builder, RWA, society or local authority is your responsibility." },
+    { q:"What happens if the site isn't ready?", a:"We may postpone mobilisation until minimum readiness is met, and communicate any resulting schedule change." },
+    { q:"Can Pentagram store materials at my home?", a:"Yes, where secure storage is available. If not, we'll discuss alternate arrangements." }
+  ]
+},
+
+"PTC-EXE-003": {
+  title: "Variation Order & Change Management Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "Any addition, deletion, substitution or change to the approved scope after you've approved the quotation, drawings, BOQ, materials or Design Freeze — this is how it's handled.",
+  sections: [
+    { h: "What Counts as a Variation", blocks: [
+      { type:'ul', items:[
+        "Design changes — layout changes, moving wardrobes, kitchen or ceiling redesign, feature walls",
+        "Material changes — laminate, veneer, stone, hardware, glass, fabric or paint finish upgrades",
+        "Scope changes — additional wardrobes, bathrooms, electrical/plumbing points, storage, lighting",
+        "Site changes — hidden plumbing or electrical, builder deviations, uneven flooring, waterproofing failures"
+      ]}
+    ]},
+    { h: "How It's Processed", blocks: [
+      { type:'p', text:"A variation can be raised by you, by us, or by an architect, structural or MEP consultant, or required by the society or a government authority. We assess the impact on design, cost, timeline, procurement and quality, then issue a Variation Proposal — description, reason, revised BOQ, and commercial and timeline impact." }
+    ]},
+    { h: "Approval & Payment", blocks: [
+      { type:'p', text:"No variation goes ahead without your written approval — email, portal, or a signed proposal. Verbal discussions and informal WhatsApp messages don't count as commercial approval unless we acknowledge them in writing. Depending on the change, we may require full advance payment before starting the additional work." }
+    ]},
+    { h: "Existing Work & Emergencies", blocks: [
+      { type:'p', text:"If a variation requires dismantling or replacing completed work, you bear the reasonable cost of removal, rework and disposal — unless it's due to our own workmanship defect. In a genuine safety or damage-prevention emergency, we may take essential temporary action first and settle the commercial adjustment afterward." }
+    ]},
+    { h: "One Rule Worth Remembering", blocks: [
+      { type:'p', text:"Please don't instruct our carpenters, electricians, plumbers or other site staff directly. Any instruction that bypasses the designated Project Manager isn't binding on Pentagram and may be reversed if it conflicts with approved drawings." }
+    ]}
+  ],
+  faqs: [
+    { q:"Can I add extra work during execution?", a:"Yes, once a Variation Order is prepared, approved and, where applicable, paid for." },
+    { q:"Will changing laminates affect the timeline?", a:"It can — availability, procurement lead time and manufacturing schedules all play a part." },
+    { q:"Can I ask the carpenter to make a small change?", a:"No — please route all requests through your Project Manager." },
+    { q:"Will I receive a revised quotation?", a:"Yes, wherever a variation affects scope, quantities or pricing." }
+  ]
+},
+
+"PTC-EXE-002": {
+  title: "Execution & Installation Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "How mobilisation, site supervision, quality checks and handover actually run once execution starts.",
+  sections: [
+    { h: "Execution Begins Only After", blocks: [
+      { type:'ul', items:[
+        "Site Readiness confirmed","Design Freeze approved","The applicable payment milestone received",
+        "Society approvals obtained","Site measurements verified","Materials available for execution"
+      ]}
+    ]},
+    { h: "On Site", blocks: [
+      { type:'p', text:"Your project may involve a Project Manager, Site Engineer, Interior Designer, Procurement Team, Quality Inspector and Installation Team, sized to the project. Materials are usually delivered in phases to protect them and keep the site organised. Work runs within the hours your society, builder or local authority permits." },
+      { type:'p', text:"Please route change requests and instructions through the Project Manager rather than site labour directly — this keeps quality control and accountability intact." }
+    ]},
+    { h: "Quality, Protection & Delays", blocks: [
+      { type:'p', text:"We inspect alignment, levelling, finish and hardware function throughout, with minor tolerances consistent with industry standards. We take reasonable care to protect finished work, but aren't responsible for damage caused by other contractors, movers, or society maintenance teams. Delays from society restrictions, lift breakdowns, power or water shortages, government restrictions, or delayed approvals/payments don't count as a default by us." }
+    ]},
+    { h: "Completion & Handover", blocks: [
+      { type:'p', text:"Work is substantially complete once the agreed scope is installed, functional checks pass, and major defects are fixed — minor touch-ups don't hold this up. We'll jointly inspect with you, prepare a Snag List for anything minor, and hand over once outstanding payments are settled." }
+    ]}
+  ],
+  faqs: [
+    { q:"Can I ask workers to make small changes on site?", a:"No — please route requests through the Project Manager, and through the Variation Order process where applicable." },
+    { q:"Will Pentagram clean the house before handover?", a:"Only to the level specifically included in your agreed scope. Deep cleaning is usually a separate service." },
+    { q:"Can I move in before handover?", a:"It's generally discouraged — if you occupy before handover, we're not responsible for delays or damage arising from that occupancy." },
+    { q:"Can third-party contractors work alongside Pentagram?", a:"We'll coordinate reasonably, but we're not responsible for delays or quality issues from contractors you've engaged directly." }
+  ]
+},
+
+"PTC-WAR-001": {
+  title: "Warranty Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "What's covered, what isn't, and how to raise a claim. Warranty starts from Practical Completion or Handover, whichever is earlier.",
+  sections: [
+    { h: "Coverage by Trade", blocks: [
+      { type:'ul', items:[
+        "Modular furniture — workmanship, hardware alignment, drawer/hinge/shutter function, joinery.",
+        "Hardware — covered under the manufacturer's own warranty; we help coordinate the claim.",
+        "Civil works — workmanship only (plaster, minor cracks, tile debonding, grouting) — not settlement cracks or structural movement.",
+        "Painting & Electrical & Plumbing — workmanship only, not fading, dampness, seepage, builder wiring/pipes, or utility fluctuations.",
+        "Stone & tiles — installation workmanship only; natural colour and vein variation is not a defect.",
+        "Glass & mirrors — inspected before install; accidental breakage after installation isn't covered.",
+        "Soft furnishings — manufacturing defects only, per the manufacturer's terms."
+      ]}
+    ]},
+    { h: "What's Generally Excluded", blocks: [
+      { type:'ul', items:[
+        "Customer misuse or negligence","Accidental damage","Unauthorised modifications","Improper maintenance",
+        "Natural ageing, pest infestation, moisture, seepage, waterproofing failure",
+        "Structural movement","Fire, flood, earthquake, other force majeure","Third-party repairs"
+      ]}
+    ]},
+    { h: "Making a Claim", blocks: [
+      { type:'p', text:"Share your name, project address, reference number, a description of the issue, photos or videos, and a preferred inspection date. We may inspect before deciding the right course of action. If an issue turns out to be outside warranty, we can offer paid repair at prevailing rates, with your approval first." }
+    ]},
+    { h: "Transferability", blocks: [
+      { type:'p', text:"Unless agreed in writing, this warranty applies only to the original customer and the original project location." }
+    ]}
+  ],
+  faqs: [
+    { q:"Is seepage covered under warranty?", a:"No — seepage, waterproofing and structural issues are outside our workmanship warranty unless we specifically executed the waterproofing scope." },
+    { q:"What if a hardware part like a hinge stops working?", a:"Where it's under the manufacturer's warranty, we'll help coordinate the claim with them." },
+    { q:"Does the warranty cover scratches after handover?", a:"No — damage from use, shifting or third-party handling after handover isn't covered." },
+    { q:"Can I get furniture serviced after the warranty ends?", a:"Yes, subject to availability, as a paid service." }
+  ]
+},
+
+"PTC-WAR-002": {
+  title: "Project Handover Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "The formal transfer of a completed project from Pentagram to you — and the point warranty begins.",
+  sections: [
+    { h: "When Handover Happens", blocks: [
+      { type:'p', text:"Once the agreed scope is substantially complete, approved variations executed, quality inspections done, snags recorded, statutory documentation ready, and outstanding dues settled. Practical Completion means the space is fit for use even if minor touch-ups (paint, silicone, hardware fine-tuning) remain — these don't hold up handover unless they affect safety or function." }
+    ]},
+    { h: "Joint Inspection & Snags", blocks: [
+      { type:'p', text:"We inspect together — furniture, hardware, electrical and plumbing fixtures, stone, glass, paint, ceiling, flooring. Anything minor goes on a Snag List, and we aim to complete agreed items within a reasonable period. Please report any snags within 7 calendar days of handover unless another period is agreed." }
+    ]},
+    { h: "Documents & Commercial Clearance", blocks: [
+      { type:'p', text:"All dues, GST and approved variations need to be settled before handover — we may withhold warranty documents, completion certificates, final drawings or keys until that's done. Where applicable, you'll receive a Project Completion Certificate, Warranty Certificate, final drawings, material specification sheet, product manuals and a care & maintenance guide." }
+    ]},
+    { h: "Early or Delayed Occupancy", blocks: [
+      { type:'p', text:"If you move in before formal handover, occupied areas are deemed accepted to that extent, and we're not responsible for damage from occupancy or third-party activity afterward. If you don't attend handover within a reasonable period after we notify readiness, we may deem the project substantially complete and start the warranty clock from that notified date." }
+    ]}
+  ],
+  faqs: [
+    { q:"Can I shift in before snag completion?", a:"Yes, if the project is substantially complete — though occupancy can make touch-up work harder to schedule." },
+    { q:"What if I notice a small issue after handover?", a:"Notify us within the observation period; eligible items are reviewed under the Warranty Policy." },
+    { q:"Will Pentagram provide all drawings after handover?", a:"Yes, where included in the agreed scope and once dues are settled." },
+    { q:"Can Pentagram refuse handover?", a:"Only where substantial obligations remain incomplete — pending approvals, safety concerns, or outstanding dues." }
+  ]
+},
+
+"PTC-CARE-001": {
+  title: "Customer Care & After-Sales Support Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "Project completion isn't the end of the relationship. Here's how to reach us, and what to expect.",
+  sections: [
+    { h: "Reaching Us", blocks: [
+      { type:'p', text:"Customer Care Helpline, official email, WhatsApp Business, the Customer Portal, or the website service request form. Please raise a request through one channel rather than several at once, and include your name, project ID, address, contact number, a description, photos/videos, and a preferred inspection time." }
+    ]},
+    { h: "Response Targets", blocks: [
+      { type:'ul', items:[
+        "Emergency — within 24 working hours",
+        "High priority — within 2 business days",
+        "Standard requests — within 3 business days",
+        "General queries — within 5 business days"
+      ]},
+      { type:'p', text:"These are response targets, not guaranteed resolution times." }
+    ]},
+    { h: "How a Request Is Handled", blocks: [
+      { type:'p', text:"We may inspect to verify the issue and assess warranty applicability — inspection doesn't automatically mean the claim is accepted. We'll tell you the outcome (Pentagram warranty, manufacturer warranty, customer damage, building-related, wear and tear, or chargeable repair) before any repair work begins." }
+    ]},
+    { h: "Not Covered by After-Sales Support", blocks: [
+      { type:'ul', items:[
+        "Damage from misuse or third-party alterations","Building settlement or structural defects",
+        "Waterproofing failures not executed by Pentagram","Pest infestation","Force majeure events","Routine cleaning or housekeeping"
+      ]}
+    ]},
+    { h: "If You're Not Satisfied", blocks: [
+      { type:'p', text:"Escalation runs: Customer Care Executive → Project Manager → Customer Experience Manager → Operations Head → Management Review Committee." }
+    ]}
+  ],
+  faqs: [
+    { q:"Can I request service after the warranty expires?", a:"Yes, subject to availability, as a paid repair or maintenance service." },
+    { q:"Will Pentagram inspect before confirming warranty coverage?", a:"Usually yes — a site inspection helps determine the cause and whether it's covered." },
+    { q:"What if the issue was caused by another contractor?", a:"Damage from third-party work is generally outside our warranty and after-sales obligations." },
+    { q:"Can I schedule service on weekends?", a:"It depends on location, workforce availability and society regulations." }
+  ]
+},
+
+"PTC-MAT-001": {
+  title: "Material Selection & Natural Variation Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "Laminate shade looking different, stone with visible veining, a slightly different wood grain — most of these are natural or manufacturing variation, not defects. Here's why.",
+  sections: [
+    { h: "How Materials Get Approved", blocks: [
+      { type:'p', text:"Design recommendation → sample presentation → your review → approval → procurement → installation. Where physical samples aren't available, digital references or catalogues are used for preliminary approval — but colours can look different once installed under your site's actual lighting, so evaluate samples on-site where possible before final approval." }
+    ]},
+    { h: "Natural & Engineered Materials", blocks: [
+      { type:'p', text:"Marble, granite, sandstone, natural veneer and solid wood each carry unique colour, veining and grain — that individuality is inherent, not a flaw. Engineered materials like laminates, acrylic, quartz and tiles can vary slightly between production batches; we make reasonable efforts to source matching lots, but exact uniformity across separate batches can't always be guaranteed." },
+      { type:'p', text:"Grain and vein alignment across panels (book-matching) isn't automatic — it needs to be specifically agreed and may involve extra material and cost." }
+    ]},
+    { h: "Availability & Customer-Supplied Materials", blocks: [
+      { type:'p', text:"If a specified product becomes unavailable, we'll propose a comparable alternative and inform you first. If you supply materials directly, we inspect for visible defects on receipt only — we don't warrant their quality, suitability or manufacturer performance, and late delivery on your end may affect the timeline." }
+    ]}
+  ],
+  faqs: [
+    { q:"Why does my marble look different from the sample?", a:"Natural stone is unique — differences in veining, colour and texture are inherent, not defects." },
+    { q:"Can Pentagram guarantee an exact laminate colour match?", a:"We make reasonable efforts to procure matching batches, but minor variation between production lots can occur." },
+    { q:"What if my selected hardware is discontinued?", a:"We'll recommend a comparable alternative and get your approval first." },
+    { q:"Can I buy my own materials?", a:"Yes — but our responsibility is limited to installation workmanship, not the product's quality or manufacturer warranty." }
+  ]
+},
+
+"PTC-QA-001": {
+  title: "Quality Assurance & Quality Control Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "Quality is planned for before work starts (QA) and verified after it's done (QC) — not left to a single final walk-through.",
+  sections: [
+    { h: "QA vs QC", blocks: [
+      { type:'p', text:"QA — design verification, material approval, vendor qualification, site readiness checks and risk identification, done before work begins. QC — dimensional checks, surface finish, hardware function, alignment and level checks, done on completed work." }
+    ]},
+    { h: "What Gets Inspected", blocks: [
+      { type:'ul', items:[
+        "Modular furniture — alignment, door gaps, drawer movement, hardware operation, stability",
+        "Civil works — surface level, plaster finish, tile alignment, grouting, edge finishing",
+        "Painting — surface prep, uniformity, shade consistency",
+        "Electrical — switch operation, circuit testing, earthing, fixture alignment",
+        "Plumbing — leakage test, drainage flow, fixture alignment, functional testing"
+      ]}
+    ]},
+    { h: "Inspection Stages", blocks: [
+      { type:'ul', items:[
+        "Before work starts — Site Readiness check",
+        "Before procurement — Material Approval verification",
+        "During execution — stage-wise QC",
+        "Before dispatch — Factory QC, where applicable",
+        "Before handover — Final Quality Audit",
+        "At handover — Joint Customer Inspection"
+      ]}
+    ]},
+    { h: "Non-Conformance", blocks: [
+      { type:'p', text:"Work or materials that don't meet our standards get rejected, repaired or replaced, and re-inspected before approval. No non-conforming work is handed over without corrective action, unless you expressly accept it." }
+    ]}
+  ],
+  faqs: [
+    { q:"Does Pentagram inspect materials before installation?", a:"Yes — for specification, quality and visible defects." },
+    { q:"Can I attend quality inspections?", a:"Yes, particularly the one scheduled before handover." },
+    { q:"What happens if a defect is found during inspection?", a:"We evaluate it and repair or replace the affected work before handover, where appropriate." },
+    { q:"Are factory inspections done for modular furniture?", a:"Yes, where applicable, before dispatch." }
+  ]
+},
+
+"PTC-RISK-001": {
+  title: "Existing Site Conditions & Latent Defects Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "Buildings hide things — plumbing, wiring, structural quirks — that only surface once walls are opened. Here's how we handle what we find.",
+  sections: [
+    { h: "What Counts as a Latent Defect", blocks: [
+      { type:'ul', items:[
+        "Hidden plumbing pipes or damaged/blocked conduits","Hidden structural beams or reinforcement",
+        "Hollow walls, cracked slabs, damaged waterproofing","Damp walls, existing termite infestation",
+        "Concealed leakages, corroded pipelines"
+      ]},
+      { type:'p', text:"Actual site conditions can also differ from builder brochures, marketing layouts or possession drawings — beam sizes, plumbing/electrical point locations, ceiling heights and more. We're not responsible for these builder-side deviations." }
+    ]},
+    { h: "What Happens When Something Is Found", blocks: [
+      { type:'p', text:"We may pause the affected work, inspect the condition, recommend a fix, revise drawings if needed, and raise a Variation Order with any cost and timeline impact — communicated to you before proceeding." },
+      { type:'p', text:"We won't cut, remove or weaken RCC beams, columns, load-bearing walls or other structural members without a qualified structural consultant's approval and, where required, statutory permission." }
+    ]},
+    { h: "What's Excluded Unless In Scope", blocks: [
+      { type:'p', text:"Existing leakage or blocked pipelines, builder wiring defects, improper earthing, terrace/balcony/bathroom seepage, dampness, and pre-existing civil defects like settlement cracks — unless the corresponding work is specifically part of what you've engaged us for." }
+    ]}
+  ],
+  faqs: [
+    { q:"Why wasn't this issue identified earlier?", a:"Many hidden building conditions can't reasonably be found until finishes are removed or walls opened." },
+    { q:"Who pays if hidden plumbing is discovered?", a:"If it's outside our original scope and wasn't reasonably identifiable, it's handled as a Variation Order." },
+    { q:"Can Pentagram modify structural beams?", a:"No — that needs a qualified structural consultant's approval and, where applicable, statutory permission." }
+  ]
+},
+
+"PTC-PM-001": {
+  title: "Project Timeline & Delay Management Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "How timelines are set, what can move them, and who's responsible when they do.",
+  sections: [
+    { h: "The Schedule Is Indicative", blocks: [
+      { type:'p', text:"The timeline we share is based on assumptions at the time of planning, and depends on design approvals, site readiness, payment milestones, material availability and your decisions along the way. Major milestones — booking, measurement, kick-off, layout/material approval, design freeze, procurement, manufacturing, dispatch, installation, snag rectification, handover — are shared and updated as the project moves." }
+    ]},
+    { h: "What Can Extend the Timeline", blocks: [
+      { type:'ul', items:[
+        "Your side — delayed approvals or payments, design revisions, scope additions, site not ready, society approval delays",
+        "Beyond anyone's control — force majeure, government restrictions, labour or material shortages, manufacturer delays, utility failures"
+      ]},
+      { type:'p', text:"Neither of these counts as a default by Pentagram. Certain materials — imported hardware, natural stone, custom furniture, designer lighting — also carry their own lead times that the schedule adjusts around." }
+    ]},
+    { h: "Holds & Revisions", blocks: [
+      { type:'p', text:"A project can be paused at your request or due to pending approvals/payments/site access — an extended hold may mean we revalidate pricing and material availability before resuming. Where delays occur, we issue a revised schedule that supersedes the earlier one for the affected activities." }
+    ]}
+  ],
+  faqs: [
+    { q:"Will my project always finish within the initial estimate?", a:"We aim to, but approved scope changes, delayed approvals, unforeseen site conditions or events beyond our control can shift it." },
+    { q:"What happens if I delay my design approval?", a:"Procurement, manufacturing and installation schedules adjust accordingly." },
+    { q:"Can Pentagram accelerate the project?", a:"Where feasible — extra manpower or expedited procurement may involve additional cost, discussed with you first." },
+    { q:"Can I pause my project midway?", a:"Yes, though a prolonged hold may need a revised schedule and commercial review before resuming." }
+  ]
+},
+
+"PTC-LEG-001": {
+  title: "Force Majeure & Events Beyond Reasonable Control Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "What happens when something genuinely unforeseeable — a flood, a lockdown, a supply chain shutdown — gets in the way.",
+  sections: [
+    { h: "What Qualifies", blocks: [
+      { type:'ul', items:[
+        "Natural events — earthquakes, floods, cyclones, extreme weather",
+        "Government action — lockdowns, curfews, new import/export restrictions, court orders",
+        "Public events — riots, war, terrorism, nationwide strikes, political instability",
+        "Health emergencies — pandemics, mandatory quarantines",
+        "Supply chain — factory shutdowns, port closures, raw material shortages",
+        "Utility failures — prolonged power or water outages"
+      ]}
+    ]},
+    { h: "What Happens", blocks: [
+      { type:'p', text:"Timelines, procurement and installation dates may shift — this isn't treated as a default by Pentagram. We'll notify you of the nature, expected impact and estimated duration where reasonably practicable, and make reasonable efforts to mitigate — alternate suppliers, revised schedules, reallocated manpower. Payment for work already completed and materials already delivered remains due regardless." }
+    ]},
+    { h: "What Doesn't Qualify", blocks: [
+      { type:'p', text:"Poor planning, internal staffing issues, vendor selection errors, financial difficulty on either side, or delays from your own approvals or payments are not force majeure — these are handled under the relevant project policy instead." }
+    ]}
+  ],
+  faqs: [
+    { q:"Will Force Majeure cancel my project?", a:"No — it generally leads to suspension or a timeline extension, not cancellation." },
+    { q:"Will I be charged extra?", a:"Only where additional cost arises directly from revised scope, prolonged suspension or statutory changes — communicated before proceeding wherever practicable." },
+    { q:"What if imported materials become unavailable?", a:"We'll recommend alternatives or revise procurement timelines after discussing options with you." },
+    { q:"Can either side end the project because of Force Majeure?", a:"If it continues for an extended period and materially prevents the project continuing, both sides review the way forward together." }
+  ]
+},
+
+"PTC-CUST-001": {
+  title: "Customer Responsibilities & Code of Conduct Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "A successful project is a partnership. This sets out what we ask of you, and what we commit to in return.",
+  sections: [
+    { h: "What We Ask", blocks: [
+      { type:'ul', items:[
+        "Accurate project information and available drawings","Timely approvals and milestone payments",
+        "Uninterrupted site access","One nominated decision-maker for approvals",
+        "Communication through official channels — email, portal, WhatsApp Business, scheduled meetings",
+        "No direct instructions to site labour, carpenters, electricians or vendors"
+      ]},
+      { type:'p', text:"Instructions from multiple family members that conflict with approved decisions can cause delays — please nominate one primary point of contact." }
+    ]},
+    { h: "Respect & Site Safety", blocks: [
+      { type:'p', text:"We're committed to a respectful, professional work environment — abusive language, threats or intimidation toward our team is not acceptable, and we may pause work if safety or dignity is compromised. Please keep children and pets away from active work areas, and secure jewellery, documents and fragile items before mobilisation." }
+    ]},
+    { h: "If a Disagreement Comes Up", blocks: [
+      { type:'p', text:"Discuss with the Project Manager → escalate to the Operations Manager → Customer Experience → Senior Management Review → mediation where agreed → legal remedies as a last resort. We ask that both sides try to resolve things amicably first." }
+    ]},
+    { h: "Our Mutual Commitment", blocks: [
+      { type:'h5', text:"Pentagram commits to:" },
+      { type:'ul', items:[
+        "Communicate honestly and transparently","Deliver to approved drawings and specifications",
+        "Maintain professional conduct at all times","Treat your home with care",
+        "Honour our warranty obligations","Respond to concerns in a timely manner"
+      ]},
+      { type:'h5', text:"You commit to:" },
+      { type:'ul', items:[
+        "Timely approvals and payments","Communication through designated project channels",
+        "No direct instructions to site labour","Site readiness and necessary permissions",
+        "Treating our people with respect","Working through issues constructively"
+      ]}
+    ]}
+  ],
+  faqs: [
+    { q:"Can my spouse or family member approve changes?", a:"Yes, if identified as an authorised representative — we may ask for written confirmation to avoid conflicting instructions." },
+    { q:"Can I instruct the carpenter directly?", a:"No — please route requests through the Project Manager." },
+    { q:"Can I bring in another contractor during execution?", a:"Yes, but we're not responsible for delays, damage or quality issues from contractors you've engaged directly." },
+    { q:"What happens if there's a disagreement during the project?", a:"We encourage prompt communication and provide a structured escalation path before things become a dispute." }
+  ]
+},
+
+"PTC-LEG-002": {
+  title: "Intellectual Property, Design Ownership & Usage Rights Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "Who owns the drawings, and what you're allowed to do with them.",
+  sections: [
+    { h: "Ownership & Your Licence", blocks: [
+      { type:'p', text:"Unless agreed otherwise in writing, all concepts, layouts, drawings, renders and specifications remain the property of Verdoire Interiors and Furnishings Private Limited. Once applicable fees are paid, you get a limited, non-exclusive licence to use the approved design for the specific property it was made for — not to reproduce it elsewhere, sell it, or remove our branding from technical drawings." }
+    ]},
+    { h: "Design-Only Engagements", blocks: [
+      { type:'p', text:"If you've engaged us for design only and paid the applicable fees in full, you can execute the approved design through a contractor of your choice for the same property. We're not responsible for their workmanship, material substitutions or any deviation they make from our drawings." },
+      { type:'p', text:"Where fees remain unpaid, we may withhold drawings and renders until dues are cleared, and unauthorised use of unpaid design work may be treated as infringement." }
+    ]},
+    { h: "Photography & Portfolio Use", blocks: [
+      { type:'p', text:"We may photograph and use completed projects for our portfolio, website and marketing. We won't disclose your name, flat number, contact details or personal photographs without consent, and you can request reasonable restrictions for privacy-sensitive areas. Where an NDA is signed, we follow its terms." }
+    ]},
+    { h: "AI-Assisted Design", blocks: [
+      { type:'p', text:"We may use AI-assisted tools to improve design efficiency and documentation — every final deliverable still goes through professional review, and using these tools doesn't change who owns the resulting intellectual property." }
+    ]}
+  ],
+  faqs: [
+    { q:"Can I execute Pentagram's design through another contractor?", a:"Yes, for a Design Consultancy engagement, once fees are fully paid and it's the same approved property. We're not responsible for a third party's deviations or workmanship." },
+    { q:"Do I own the drawings after payment?", a:"You receive a licence to use them for the intended project — ownership stays with Pentagram unless expressly transferred in writing." },
+    { q:"Can Pentagram publish photographs of my home?", a:"Generally yes for portfolio/marketing, unless restricted by a confidentiality agreement — personal details are never disclosed without consent." },
+    { q:"Can I reuse the same design for another property?", a:"No, not without our written permission — the licence covers the original property only." }
+  ]
+},
+
+"PTC-VEN-001": {
+  title: "Vendor, Supplier & Subcontractor Management Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "How we choose and manage the partners who manufacture, supply and install alongside us.",
+  sections: [
+    { h: "How Vendors Are Chosen", blocks: [
+      { type:'p', text:"On product quality, manufacturing capability, financial stability, reputation, delivery performance and after-sales support — never on price alone. Qualified vendors may be added to an Approved Vendor List; all procurement is backed by a written Purchase Order that overrides any verbal commitment." }
+    ]},
+    { h: "Inspection & Defects", blocks: [
+      { type:'p', text:"Receiving materials on site doesn't automatically mean we've accepted them — we inspect for quantity, specification and damage, and can reject anything non-conforming. Defective materials get replaced or repaired by the vendor, with reasonable transportation costs covered by them. Manufacturer warranties stay with the manufacturer; we help coordinate but don't extend them ourselves." }
+    ]},
+    { h: "Standards We Expect", blocks: [
+      { type:'p', text:"No bribery, fraud, counterfeit products, child or forced labour, or corruption — any violation can mean immediate removal from our Approved Vendor List. Vendors and subcontractors also follow our site safety rules and your society's regulations." }
+    ]},
+    { h: "If You Suggest a Vendor", blocks: [
+      { type:'p', text:"We'll evaluate them, but acceptance is at our reasonable discretion, and we're not responsible for delays, defects or warranty limitations tied to a customer-nominated vendor unless we've agreed otherwise in writing." }
+    ]}
+  ],
+  faqs: [
+    { q:"Can I purchase materials directly from Pentagram's supplier?", a:"Not during an active project without our knowledge — it can disrupt pricing, warranty and accountability." },
+    { q:"What if the supplier delays delivery?", a:"We'll coordinate to minimise the impact and let you know about significant delays." },
+    { q:"Can I recommend my own fabric or stone supplier?", a:"Yes — we'll evaluate them, though responsibility for quality and delivery may sit with you for a customer-nominated supplier." }
+  ]
+},
+
+"PTC-HSE-001": {
+  title: "Health, Safety & Environment Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "Safety is shared — between Pentagram, our people, our vendors, and you.",
+  sections: [
+    { h: "On Site", blocks: [
+      { type:'p', text:"Our team uses PPE appropriate to the task — helmets, safety shoes, gloves, eye and ear protection — and only authorised personnel handle electrical work or work at height. Good housekeeping (debris removal, clear walkways, waste disposal) is maintained throughout." },
+      { type:'p', text:"We ask that you keep children and pets away from active work zones, avoid entering restricted areas, and let us know of any medical or accessibility concerns before a site visit." }
+    ]},
+    { h: "Materials & Environment", blocks: [
+      { type:'p', text:"Paints, adhesives and solvents are handled and stored safely and disposed of per applicable regulations. We segregate construction waste — wood, metal, plastic, glass, packaging — wherever reasonably practicable, and aim to minimise wastage and use water and electricity efficiently." }
+    ]},
+    { h: "If Something Goes Wrong", blocks: [
+      { type:'p', text:"Any accident, injury or near-miss should be reported immediately to the Project Manager. In an emergency: stop work, inform the Project Manager, evacuate if instructed, and contact emergency services where necessary." }
+    ]}
+  ],
+  faqs: [
+    { q:"Can children remain at the site during execution?", a:"No — active work areas carry safety risks and children shouldn't enter them." },
+    { q:"Can I request work outside society hours?", a:"Only where the society, local regulations and our own operations allow it." },
+    { q:"Who do I tell about an accident or near-miss?", a:"The Pentagram Project Manager, immediately." },
+    { q:"Does Pentagram remove construction waste?", a:"Only to the extent included in the agreed scope and allowed under local/society disposal rules." }
+  ]
+},
+
+"PTC-PRIV-001": {
+  title: "Privacy, Confidentiality & Data Protection Policy",
+  version: "1.0", effective: "04 Aug 2026",
+  intro: "What we collect, why, and how it's protected — for website visitors and customers alike.",
+  sections: [
+    { h: "What We Collect & Why", blocks: [
+      { type:'p', text:"Contact and billing details, property and site information, project documents (BOQs, drawings, payment history), and basic website/device data — collected for project execution, communication, payment processing, warranty support, legal compliance and internal quality improvement." }
+    ]},
+    { h: "What We Treat as Confidential", blocks: [
+      { type:'ul', items:[
+        "Floor plans and working drawings","BOQs and commercial quotations","Your financial information",
+        "Security layouts, smart home configurations, CCTV layouts"
+      ]},
+      { type:'p', text:"We share information only where reasonably necessary — with our own team, vendors, manufacturers, logistics and payment partners, or government authorities where legally required." }
+    ]},
+    { h: "Marketing, Portfolio & Confidential Projects", blocks: [
+      { type:'p', text:"We may use project photographs for our website, brochures and marketing, but never disclose your name, flat number, contact details or personal photographs without consent. For high-sensitivity projects — public figures, HNIs, sensitive commercial spaces — we can execute a separate NDA and won't publish without written consent." }
+    ]},
+    { h: "Your Rights", blocks: [
+      { type:'p', text:"Subject to applicable law, you can request access to your personal information, ask for corrections, request deletion where legally permissible, and withdraw marketing consent at any time." }
+    ]}
+  ],
+  faqs: [
+    { q:"Will Pentagram share my floor plans?", a:"Only where reasonably necessary for execution — for example with approved vendors — or where required by law." },
+    { q:"Will my home's photographs appear on social media?", a:"Only in line with this policy and any specific confidentiality agreement — personal details are never disclosed without consent." },
+    { q:"Can I request that my project stay confidential?", a:"Yes — we can enter into a Non-Disclosure Agreement where appropriate." },
+    { q:"How long will Pentagram retain my records?", a:"For as long as needed for warranty, taxation, legal and customer support purposes, subject to applicable law." }
+  ]
+}
+
+}; // end POLICIES
+
+/* =========================================================================
+   RENDERER — no edits needed here for routine content updates above.
+   ========================================================================= */
+
+function renderBlock(b){
+  if(b.type==='p') return `<p>${b.text}</p>`;
+  if(b.type==='h5') return `<h5>${b.text}</h5>`;
+  if(b.type==='ul') return `<ul>${b.items.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+  return '';
+}
+
+function renderPolicy(code){
+  const p = POLICIES[code];
+  if(!p) return '';
+  const sections = p.sections.map(s=>`
+    <div class="pol-section">
+      <h4>${s.h}</h4>
+      ${s.blocks.map(renderBlock).join('')}
+    </div>`).join('');
+  const faqs = p.faqs && p.faqs.length ? `
+    <div class="faqs">
+      <h4>Frequently Asked</h4>
+      ${p.faqs.map(f=>`
+        <div class="faq-item">
+          <div class="faq-q">${f.q}</div>
+          <div class="faq-a">${f.a}</div>
+        </div>`).join('')}
+    </div>` : '';
+
+  return `
+  <article class="policy" id="${code}" data-code="${code.toLowerCase()}" data-title="${p.title.toLowerCase()}" data-open="false">
+    <button class="policy-toggle" onclick="togglePolicy('${code}')" aria-expanded="false">
+      <span class="policy-code mono">${code}</span>
+      <span class="policy-title">${p.title}</span>
+      <span class="policy-meta mono">v${p.version} · ${p.effective}</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </button>
+    <div class="policy-body">
+      <div class="policy-inner">
+        <p class="policy-intro">${p.intro}</p>
+        ${sections}
+        ${faqs}
+        <div class="policy-footer">
+          <span>Document Code: ${code}</span>
+          <span>Version ${p.version}</span>
+          <span>Effective ${p.effective}</span>
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderAll(){
+  const main = document.getElementById('main');
+  const nav = document.getElementById('catNav');
+  main.innerHTML = CATEGORIES.map(cat => `
+    <section class="category" id="cat-${cat.id}">
+      <div class="category-head">
+        <h2>${cat.label}</h2>
+        <span class="cat-desc">${cat.desc}</span>
+      </div>
+      ${cat.policies.map(renderPolicy).join('')}
+    </section>
+  `).join('');
+
+  nav.innerHTML = CATEGORIES.map(cat => `
+    <a href="#cat-${cat.id}">${cat.label}<span class="count">${cat.policies.length}</span></a>
+  `).join('');
+}
+
+function togglePolicy(code, forceOpen){
+  const el = document.getElementById(code);
+  const body = el.querySelector('.policy-body');
+  const btn = el.querySelector('.policy-toggle');
+  const isOpen = el.getAttribute('data-open') === 'true';
+  const open = forceOpen !== undefined ? forceOpen : !isOpen;
+
+  el.setAttribute('data-open', open ? 'true' : 'false');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  body.style.maxHeight = open ? body.scrollHeight + 'px' : '0px';
+}
+
+function toggleAll(open){
+  Object.keys(POLICIES).forEach(code => togglePolicy(code, open));
+}
+
+function filterPolicies(query){
+  query = query.trim().toLowerCase();
+  const policies = document.querySelectorAll('.policy');
+  const categories = document.querySelectorAll('.category');
+  policies.forEach(p=>{
+    const match = !query || p.dataset.code.includes(query) || p.dataset.title.includes(query);
+    p.style.display = match ? '' : 'none';
+  });
+  categories.forEach(cat=>{
+    const anyVisible = [...cat.querySelectorAll('.policy')].some(p=>p.style.display !== 'none');
+    cat.style.display = anyVisible ? '' : 'none';
+  });
+}
+
+// Open a specific policy if the page is loaded with a #PTC-XXX-000 hash
+window.addEventListener('DOMContentLoaded', () => {
+  renderAll();
+  const hash = window.location.hash.replace('#','');
+  if (hash && POLICIES[hash]) {
+    togglePolicy(hash, true);
+    setTimeout(()=>document.getElementById(hash).scrollIntoView({behavior:'smooth', block:'start'}), 100);
+  }
+});
+    </script>
+  </body>
+</html>
+
